@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "markdowns-concatenation"
+version = "0.1.0"
+description = "Concatenate Markdown files with metadata extraction via pdf-markdown."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.12"
+keywords = ["markdown", "concatenation", "metadata", "pdf-markdown"]
+authors = [{ name = "SkinnnyJay" }]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+]
+dependencies = [
+    "pdf-markdown @ git+https://github.com/SkinnnyJay/pdf-to-markdown.git",
+]
+
+[project.urls]
+Homepage = "https://github.com/SkinnnyJay/markdowns-concatenation"
+Repository = "https://github.com/SkinnnyJay/markdowns-concatenation"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=9.0.0",
+    "pytest-cov>=7.0.0",
+    "ruff>=0.15.0",
+]
+
+[tool.hatch.build.targets.wheel]
+packages = ["markdowns_concatenation"]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
