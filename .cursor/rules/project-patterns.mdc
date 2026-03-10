@@ -1,0 +1,24 @@
+---
+description: "markdowns-concatenation package and module patterns"
+globs: ["markdowns_concatenation/**/*.py"]
+alwaysApply: false
+---
+
+# Project Patterns
+
+## Package Structure
+- `markdowns_concatenation/` — main package; re-exports pdf-markdown metadata APIs
+- `metadata.py` — `read_markdown_with_metadata`; optionally enriches from sibling PDF
+- `concatenate.py` — `concatenate_markdowns`; preserves, merges, or strips metadata
+
+## Config
+- Load from `.env` and `os.environ`; see `.env.example` for keys
+- `TEST_DATA_DIR`, `TEST_DATA_FILE_LIMIT` used by scripts
+
+## Dependencies
+- `pdf-markdown` (from git) — `extract_metadata`, `embed_metadata`, `get_pdf_metadata`, validation
+- Use `from pdf_markdown.*` for metadata/validation; package re-exports in `__init__.py`
+
+## Scripts
+- `concatenate_markdowns.py` — CLI for concatenation (`--input`, `--output`, `--limit`, etc.)
+- `generate_shakespeare_pdfs.py`, `download_shakespeare_folger.py` — test data helpers
